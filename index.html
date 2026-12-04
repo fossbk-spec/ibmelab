@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="iBME Lab — biomedical engineering research, education, and innovation.">
+  <title>iBME Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top">iBME Lab</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">BIOMEDICAL ENGINEERING RESEARCH</p>
+      <h1>Engineering better pathways to healthcare.</h1>
+      <p class="hero-copy">iBME Lab brings together research, education, innovation, and clinical collaboration in biomedical engineering.</p>
+      <a class="button" href="#research">Explore the lab</a>
+    </section>
+    <section id="about" class="section split">
+      <div><p class="eyebrow">01 — ABOUT</p><h2>Research with purpose.</h2></div>
+      <p>The lab’s public profile is being developed through a review-controlled process. This site displays only content approved for public release from the private lab repository.</p>
+    </section>
+    <section id="research" class="section">
+      <p class="eyebrow">02 — RESEARCH</p><h2>Research portfolio</h2>
+      <div class="notice"><strong>Public content is in preparation.</strong><br>Approved research records will appear here after evidence and publication approval are complete.</div>
+      <div id="records" class="cards" aria-live="polite"></div>
+    </section>
+    <section id="contact" class="section contact">
+      <p class="eyebrow">03 — CONTACT</p>
+      <h2>Build what matters.</h2>
+      <p>Official contact information will be added after lab-manager approval.</p>
+    </section>
+  </main>
+  <footer class="footer">iBME Lab · Approved public content only</footer>
+  <script>
+    fetch("public-records.json").then(r => r.json()).then(records => {
+      const target = document.getElementById("records");
+      if (!records.length) return;
+      target.innerHTML = records.map(item =>
+        '<article class="card"><h3>' + escapeHtml(item.title) + '</h3><p>' + escapeHtml(item.summary) + '</p></article>'
+      ).join("");
+    }).catch(() => {});
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    }
+  </script>
+</body>
+</html>
